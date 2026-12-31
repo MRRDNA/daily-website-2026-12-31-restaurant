@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zaika — Modern Indian Restaurant | Taste the Celebration</title>
+<meta name="description" content="Zaika is a modern Indian restaurant: slow-cooked curries, smoky tandoor, handcrafted breads and festive desserts. Browse the menu, build your order and reserve a table.">
+<style>
+:root{
+  --bg:#160d08; --bg2:#211209; --card:#2b180c; --card2:#38200f;
+  --cream:#fff3e2; --muted:#d9bfa3; --gold:#f2a93b; --gold2:#ffcf7d;
+  --red:#e4572e; --green:#7fb069; --line:rgba(242,169,59,.25);
+  --shadow:0 18px 45px rgba(0,0,0,.45); --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--cream);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(22,13,8,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
+.logo{font-size:1.7rem;font-weight:800;letter-spacing:.5px}
+.logo span{color:var(--gold)}
+.logo small{display:block;font-size:.62rem;font-weight:600;letter-spacing:3px;color:var(--muted);text-transform:uppercase}
+.nav-links{display:flex;gap:26px;font-weight:600;font-size:.95rem}
+.nav-links a{opacity:.85;transition:.2s}
+.nav-links a:hover{opacity:1;color:var(--gold2)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.btn{display:inline-block;padding:11px 22px;border-radius:999px;font-weight:700;font-size:.95rem;transition:.2s;background:linear-gradient(135deg,var(--gold),var(--red));color:#fff;box-shadow:0 8px 22px rgba(228,87,46,.35)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(228,87,46,.45)}
+.btn.ghost{background:transparent;border:1.5px solid var(--gold);color:var(--gold2);box-shadow:none}
+.cart-btn{position:relative;background:var(--card);color:var(--cream);border:1px solid var(--line);padding:10px 18px;border-radius:999px;font-weight:700}
+.cart-count{position:absolute;top:-8px;right:-6px;background:var(--red);color:#fff;font-size:.72rem;font-weight:800;min-width:22px;height:22px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.burger{display:none;background:none;color:var(--cream);font-size:1.6rem;line-height:1}
+/* ---------- hero ---------- */
+.hero{position:relative;padding:90px 0 80px;background:
+  radial-gradient(700px 380px at 85% 10%,rgba(242,169,59,.28),transparent 60%),
+  radial-gradient(600px 340px at 8% 90%,rgba(228,87,46,.22),transparent 60%),
+  linear-gradient(160deg,var(--bg2),var(--bg))}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.eyebrow{display:inline-block;background:rgba(242,169,59,.15);border:1px solid var(--line);color:var(--gold2);padding:6px 14px;border-radius:999px;font-size:.8rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-size:clamp(2.4rem,5.4vw,4rem);line-height:1.12;font-weight:800}
+.hero h1 .grad{background:linear-gradient(90deg,var(--gold2),var(--gold),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:1.08rem;margin:18px 0 28px;max-width:540px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:36px;margin-top:42px;flex-wrap:wrap}
+.stat b{font-size:1.6rem;color:var(--gold2);display:block;line-height:1.1}
+.stat span{font-size:.82rem;color:var(--muted);letter-spacing:.5px}
+.plate{position:relative;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 42%,#4a2a12 0 34%,#33200f 35% 52%,#241407 53% 68%,#170d05 69%);box-shadow:var(--shadow),inset 0 0 0 6px rgba(242,169,59,.25);display:flex;align-items:center;justify-content:center;animation:float 5s ease-in-out infinite}
+.plate .emoji{font-size:clamp(5rem,14vw,8.5rem);filter:drop-shadow(0 16px 24px rgba(0,0,0,.5))}
+.plate::after{content:"Chef's Special • Butter Chicken";position:absolute;bottom:6%;left:50%;transform:translateX(-50%);background:rgba(22,13,8,.85);border:1px solid var(--line);padding:7px 16px;border-radius:999px;font-size:.82rem;font-weight:700;white-space:nowrap}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.spice{position:absolute;font-size:1.5rem;animation:float 4s ease-in-out infinite}
+.spice.s1{top:4%;left:6%}.spice.s2{top:12%;right:2%;animation-delay:.8s}.spice.s3{bottom:16%;left:-2%;animation-delay:1.6s}
+/* ---------- sections ---------- */
+section{padding:76px 0}
+.sec-head{text-align:center;max-width:640px;margin:0 auto 44px}
+.sec-head h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:800}
+.sec-head h2 span{color:var(--gold)}
+.sec-head p{color:var(--muted);margin-top:10px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+/* features */
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.feature{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;transition:.25s}
+.feature:hover{transform:translateY(-6px);border-color:var(--gold)}
+.feature .icon{font-size:2.2rem;margin-bottom:12px}
+.feature h3{font-size:1.12rem;margin-bottom:6px}
+.feature p{color:var(--muted);font-size:.93rem}
+/* menu */
+#menu{background:linear-gradient(180deg,var(--bg),var(--bg2) 18%,var(--bg2) 82%,var(--bg))}
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.chip{background:var(--card);color:var(--cream);border:1px solid var(--line);padding:9px 20px;border-radius:999px;font-weight:700;font-size:.9rem;transition:.2s}
+.chip:hover{border-color:var(--gold)}
+.chip.active{background:linear-gradient(135deg,var(--gold),var(--red));color:#fff;border-color:transparent}
+.menu-tools{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:36px}
+.menu-tools input,.menu-tools select{background:var(--card);border:1px solid var(--line);color:var(--cream);padding:11px 16px;border-radius:999px;font-size:.95rem;outline:none;min-width:220px}
+.menu-tools input:focus,.menu-tools select:focus{border-color:var(--gold)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:22px}
+.dish{background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.25s;animation:pop .45s ease both}
+.dish:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--gold)}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+.dish-art{height:150px;display:flex;align-items:center;justify-content:center;font-size:4.4rem;position:relative}
+.dish-art .badge{position:absolute;top:12px;left:12px;background:rgba(22,13,8,.85);border:1px solid var(--line);font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.5px}
+.dish-art .veg{position:absolute;top:12px;right:12px;width:20px;height:20px;border-radius:5px;border:2px solid;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.92)}
+.dish-art .veg i{width:9px;height:9px;border-radius:50%;display:block}
+.veg.yes{border-color:#2e7d32}.veg.yes i{background:#2e7d32}
+.veg.no{border-color:#b71c1c}.veg.no i{background:#b71c1c}
+.dish-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.dish-body h3{font-size:1.1rem}
+.dish-body p{color:var(--muted);font-size:.9rem;flex:1}
+.dish-meta{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:var(--muted)}
+.stars{color:var(--gold)}
+.dish-foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.price{font-size:1.25rem;font-weight:800;color:var(--gold2)}
+.price s{font-size:.9rem;color:var(--muted);font-weight:500;margin-right:6px}
+.add-btn{background:linear-gradient(135deg,var(--gold),var(--red));color:#fff;font-weight:800;padding:9px 18px;border-radius:999px;transition:.2s}
+.add-btn:hover{transform:scale(1.06)}
+.empty-msg{text-align:center;color:var(--muted);grid-column:1/-1;padding:40px 0;font-size:1.05rem}
+/* offer */
+.offer{background:linear-gradient(120deg,#7a2d10,var(--red) 55%,var(--gold));border-radius:24px;padding:44px;display:flex;justify-content:space-between;align-items:center;gap:26px;flex-wrap:wrap;box-shadow:var(--shadow)}
+.offer h2{font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.2}
+.offer p{opacity:.92;margin-top:6px}
+.countdown{display:flex;gap:12px}
+.cd-box{background:rgba(22,13,8,.55);border-radius:14px;padding:12px 16px;text-align:center;min-width:74px}
+.cd-box b{font-size:1.7rem;display:block;line-height:1}
+.cd-box span{font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;opacity:.85}
+/* testimonials */
+.testi{max-width:760px;margin:0 auto;text-align:center;background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:24px;padding:44px 38px;position:relative}
+.testi .quote{font-size:1.25rem;font-style:italic;min-height:96px}
+.testi .who{margin-top:18px;font-weight:800;color:var(--gold2)}
+.testi .who span{display:block;font-weight:500;color:var(--muted);font-size:.88rem}
+.testi-nav{margin-top:24px;display:flex;gap:10px;justify-content:center;align-items:center}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--card2);border:1px solid var(--gold);padding:0;transition:.2s}
+.dot.active{background:var(--gold);transform:scale(1.25)}
+.arrow{background:var(--card);border:1px solid var(--line);color:var(--cream);width:40px;height:40px;border-radius:50%;font-size:1.1rem}
+.arrow:hover{border-color:var(--gold)}
+/* reservation */
+.reserve-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:start}
+.reserve-info h2{font-size:clamp(1.9rem,4vw,2.5rem);line-height:1.2}
+.reserve-info h2 span{color:var(--gold)}
+.reserve-info p{color:var(--muted);margin:14px 0 24px}
+.info-line{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px}
+.info-line .icon{font-size:1.35rem}
+.info-line b{display:block}
+.info-line span{color:var(--muted);font-size:.93rem}
+form.card{background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:24px;padding:32px;box-shadow:var(--shadow)}
+form.card h3{font-size:1.35rem;margin-bottom:20px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:.85rem;font-weight:700;margin-bottom:6px;color:var(--gold2)}
+.field input,.field select,.field textarea{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--cream);border-radius:12px;padding:12px 14px;font-size:.97rem;outline:none;font-family:inherit}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+form.card .btn{width:100%;padding:14px;font-size:1rem;margin-top:6px}
+.form-note{font-size:.82rem;color:var(--muted);text-align:center;margin-top:12px}
+/* footer */
+footer{border-top:1px solid var(--line);background:var(--bg2);padding:56px 0 28px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px;margin-bottom:36px}
+.foot-grid h4{margin-bottom:14px;color:var(--gold2)}
+.foot-grid p,.foot-grid a{color:var(--muted);font-size:.93rem}
+.foot-grid ul{list-style:none}
+.foot-grid li{margin-bottom:9px}
+.foot-grid a:hover{color:var(--gold2)}
+.copy{text-align:center;color:var(--muted);font-size:.87rem;border-top:1px solid var(--line);padding-top:22px}
+/* cart drawer */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.3s;z-index:80}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(400px,92vw);background:var(--bg2);border-left:1px solid var(--line);z-index:90;transform:translateX(105%);transition:transform .35s ease;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-size:1.25rem}
+.close-x{background:var(--card);color:var(--cream);width:36px;height:36px;border-radius:50%;font-size:1rem;border:1px solid var(--line)}
+.cart-items{flex:1;overflow-y:auto;padding:18px 22px;display:flex;flex-direction:column;gap:14px}
+.cart-empty{text-align:center;color:var(--muted);padding:44px 10px}
+.cart-empty .big{font-size:3rem;display:block;margin-bottom:10px}
+.cart-item{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;align-items:center}
+.cart-item .thumb{font-size:1.9rem;width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--bg2);border-radius:12px;flex-shrink:0}
+.cart-item .ci-info{flex:1;min-width:0}
+.cart-item .ci-info b{display:block;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cart-item .ci-info span{color:var(--gold2);font-weight:700;font-size:.9rem}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:28px;height:28px;border-radius:50%;background:var(--bg2);color:var(--cream);border:1px solid var(--line);font-weight:800;font-size:1rem;line-height:1}
+.qty button:hover{border-color:var(--gold)}
+.drawer-foot{border-top:1px solid var(--line);padding:20px 22px}
+.bill-row{display:flex;justify-content:space-between;color:var(--muted);font-size:.93rem;margin-bottom:6px}
+.bill-row.total{color:var(--cream);font-weight:800;font-size:1.12rem;border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+.drawer-foot .btn{width:100%;padding:14px;margin-top:14px;font-size:1rem}
+.drawer-foot .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+/* toast + modal */
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,90px);background:var(--card2);border:1px solid var(--gold);color:var(--cream);padding:13px 24px;border-radius:999px;font-weight:700;z-index:120;transition:.35s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;z-index:110;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.65)}
+.modal.open{display:flex}
+.modal-box{background:var(--bg2);border:1px solid var(--gold);border-radius:24px;padding:38px 34px;max-width:440px;width:100%;text-align:center;animation:pop .35s ease both}
+.modal-box .big{font-size:3.4rem}
+.modal-box h3{font-size:1.5rem;margin:12px 0 8px}
+.modal-box p{color:var(--muted);font-size:.96rem}
+.modal-box .btn{margin-top:22px;width:100%;padding:13px}
+.to-top{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--red));color:#fff;font-size:1.25rem;z-index:60;opacity:0;pointer-events:none;transition:.3s;box-shadow:var(--shadow)}
+.to-top.show{opacity:1;pointer-events:auto}
+/* responsive */
+@media(max-width:900px){
+  .hero-grid,.reserve-grid{grid-template-columns:1fr}
+  .plate{max-width:380px;margin:0 auto;width:100%}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .nav-links{position:absolute;top:100%;left:0;right:0;background:var(--bg2);flex-direction:column;padding:18px 22px;gap:16px;border-bottom:1px solid var(--line);display:none}
+  .nav-links.open{display:flex}
+  .burger{display:block}
+  .nav-actions .btn{display:none}
+}
+@media(max-width:540px){
+  section{padding:54px 0}
+  .form-row{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .offer{padding:30px 24px}
+  .hero{padding:56px 0}
+  .hero-stats{gap:22px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#home">Zai<span>ka</span><small>Modern Indian Kitchen</small></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#offer">Offers</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#reserve">Reserve</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="cart-btn" id="cartOpen" aria-label="Open your order">🛒 Order <span class="cart-count" id="cartCount">0</span></button>
+      <a class="btn" href="#reserve">Book a Table</a>
+      <button class="burger" id="burger" aria-label="Toggle menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home" style="padding-top:80px">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">★ Rated 4.9 by 12,000+ food lovers</span>
+      <h1>Real Indian flavours,<br><span class="grad">served with celebration.</span></h1>
+      <p>Slow-cooked curries, smoky tandoor kebabs and breads puffed fresh on order. Pick your favourites from the menu, build your order, or reserve a table for tonight.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#menu">Explore the Menu ↓</a>
+        <a class="btn ghost" href="#reserve">Reserve a Table</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b data-count="18">0</b><span>Years of flavour</span></div>
+        <div class="stat"><b data-count="120">0</b><span>Dishes on menu</span></div>
+        <div class="stat"><b data-count="45">0</b><span>Min avg. delivery</span></div>
+        <div class="stat"><b>4.9★</b><span>Guest rating</span></div>
+      </div>
+    </div>
+    <div class="plate" aria-hidden="true">
+      <span class="spice s1">🌶️</span><span class="spice s2">🍋</span><span class="spice s3">🌿</span>
+      <span class="emoji">🍛</span>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Why guests choose <span>Zaika</span></h2>
+      <p>Every plate is made to order in our open kitchen — no shortcuts, no reheated curries.</p>
+    </div>
+    <div class="features">
+      <div class="feature reveal"><div class="icon">🔥</div><h3>Live Tandoor</h3><p>Kebabs and naans come straight from the clay oven to your table, still sizzling.</p></div>
+      <div class="feature reveal"><div class="icon">🌿</div><h3>Fresh Every Morning</h3><p>Vegetables, paneer and spices are sourced daily from local markets.</p></div>
+      <div class="feature reveal"><div class="icon">🛵</div><h3>45-Min Delivery</h3><p>Hot and sealed delivery within 8 km. Free delivery on orders above ₹499.</p></div>
+      <div class="feature reveal"><div class="icon">🎉</div><h3>Family &amp; Party Hall</h3><p>Birthdays and get-togethers for up to 80 guests with custom thali menus.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Our <span>Menu</span></h2>
+      <p>Filter by course, search a craving, and tap <b>Add</b> to build your order. Prices include all taxes.</p>
+    </div>
+    <div class="filters" id="filters">
+      <button class="chip active" data-cat="all">All Dishes</button>
+      <button class="chip" data-cat="starters">Starters</button>
+      <button class="chip" data-cat="mains">Main Course</button>
+      <button class="chip" data-cat="breads">Breads &amp; Rice</button>
+      <button class="chip" data-cat="desserts">Desserts &amp; Drinks</button>
+    </div>
+    <div class="menu-tools">
+      <input type="search" id="searchBox" placeholder="🔍 Search paneer, biryani, kebab…">
+      <select id="vegFilter" aria-label="Vegetarian filter">
+        <option value="all">Veg + Non-veg</option>
+        <option value="veg">Veg only 🟢</option>
+        <option value="nonveg">Non-veg only 🔴</option>
+      </select>
+      <select id="sortBy" aria-label="Sort menu">
+        <option value="popular">Sort: Most popular</option>
+        <option value="low">Price: Low to high</option>
+        <option value="high">Price: High to low</option>
+        <option value="rating">Top rated</option>
+      </select>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section id="offer">
+  <div class="wrap">
+    <div class="offer reveal">
+      <div>
+        <h2>🎆 New Year Feast — Flat 25% OFF</h2>
+        <p>On all orders above ₹799. Use code <b>ZAIKA25</b> at checkout. Offer ends soon!</p>
+      </div>
+      <div class="countdown" aria-label="Offer countdown">
+        <div class="cd-box"><b id="cdH">00</b><span>Hours</span></div>
+        <div class="cd-box"><b id="cdM">00</b><span>Minutes</span></div>
+        <div class="cd-box"><b id="cdS">00</b><span>Seconds</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Guests <span>love us</span></h2>
+      <p>Real words from real tables.</p>
+    </div>
+    <div class="testi reveal">
+      <div class="stars" style="font-size:1.3rem">★★★★★</div>
+      <p class="quote" id="quoteText"></p>
+      <div class="who" id="quoteWho"></div>
+      <div class="testi-nav">
+        <button class="arrow" id="prevQuote" aria-label="Previous review">‹</button>
+        <span id="quoteDots"></span>
+        <button class="arrow" id="nextQuote" aria-label="Next review">›</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVE -->
+<section id="reserve" style="background:linear-gradient(180deg,var(--bg),var(--bg2))">
+  <div class="wrap reserve-grid">
+    <div class="reserve-info reveal">
+      <h2>Reserve your <span>table</span></h2>
+      <p>Weekend evenings fill fast. Tell us when you're coming and we'll keep the tandoor hot and your table ready.</p>
+      <div class="info-line"><span class="icon">📍</span><div><b>Visit us</b><span>12, MG Road, Near City Mall, Bhopal, Madhya Pradesh</span></div></div>
+      <div class="info-line"><span class="icon">🕐</span><div><b>Opening hours</b><span>Mon–Sun · 11:00 AM – 11:00 PM</span></div></div>
+      <div class="info-line"><span class="icon">📞</span><div><b>Call / WhatsApp</b><span>+91 98765 43210</span></div></div>
+      <div class="info-line"><span class="icon">✉️</span><div><b>Email</b><span>hello@zaika.example.in</span></div></div>
+    </div>
+    <form class="card reveal" id="reserveForm">
+      <h3>📅 Book a table</h3>
+      <div class="form-row">
+        <div class="field"><label for="rName">Your name</label><input id="rName" required placeholder="e.g. Aarav Sharma"></div>
+        <div class="field"><label for="rPhone">Phone number</label><input id="rPhone" required inputmode="tel" placeholder="10-digit mobile"></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label for="rDate">Date</label><input id="rDate" type="date" required></div>
+        <div class="field"><label for="rTime">Time</label>
+          <select id="rTime" required>
+            <option value="">Select time</option>
+            <option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option>
+            <option>7:00 PM</option><option>8:00 PM</option><option>9:00 PM</option><option>10:00 PM</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label for="rGuests">Guests</label>
+          <select id="rGuests" required>
+            <option value="">How many?</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option>
+            <option>5</option><option>6</option><option>7</option><option>8+</option>
+          </select>
+        </div>
+        <div class="field"><label for="rSeat">Seating</label>
+          <select id="rSeat">
+            <option>Indoor</option><option>Outdoor / Rooftop</option><option>Family cabin</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label for="rNote">Special request (optional)</label><textarea id="rNote" rows="2" placeholder="Birthday cake, window seat, wheelchair access…"></textarea></div>
+      <button class="btn" type="submit">Confirm Reservation →</button>
+      <p class="form-note">Free cancellation up to 2 hours before your slot.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#home">Zai<span>ka</span></a>
+        <p style="margin-top:12px">A modern Indian kitchen serving slow-cooked curries, smoky tandoor and festive desserts since 2008.</p>
+      </div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="#menu">Menu</a></li><li><a href="#offer">Offers</a></li>
+        <li><a href="#reviews">Reviews</a></li><li><a href="#reserve">Reserve a table</a></li></ul></div>
+      <div><h4>Popular</h4><ul>
+        <li><a href="#menu">Butter Chicken</a></li><li><a href="#menu">Paneer Tikka</a></li>
+        <li><a href="#menu">Hyderabadi Biryani</a></li><li><a href="#menu">Gulab Jamun</a></li></ul></div>
+      <div><h4>Contact</h4><ul>
+        <li><p>12, MG Road, Bhopal</p></li><li><p>+91 98765 43210</p></li>
+        <li><p>hello@zaika.example.in</p></li><li><p>11 AM – 11 PM, all days</p></li></ul></div>
+    </div>
+    <p class="copy">© <span id="year"></span> Zaika Restaurant · Made with ❤️ and garam masala · Demo website — no real orders are processed.</p>
+  </div>
+</footer>
+
+<!-- CART -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Your order">
+  <div class="drawer-head"><h3>🛒 Your Order</h3><button class="close-x" id="cartClose" aria-label="Close order">✕</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="bill-row"><span>Subtotal</span><span id="billSub">₹0</span></div>
+    <div class="bill-row"><span>Delivery</span><span id="billDel">—</span></div>
+    <div class="bill-row"><span>Discount (ZAIKA25 above ₹799)</span><span id="billDisc">₹0</span></div>
+    <div class="bill-row total"><span>To pay</span><span id="billTotal">₹0</span></div>
+    <button class="btn" id="checkoutBtn" disabled>Place Order →</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <div class="big" id="modalIcon">🎉</div>
+    <h3 id="modalTitle">Done!</h3>
+    <p id="modalText"></p>
+    <button class="btn" id="modalOk">Great, thanks!</button>
+  </div>
+</div>
+
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+"use strict";
+/* ---------------- data ---------------- */
+const MENU = [
+  {id:1,  name:"Paneer Tikka Angara", cat:"starters", veg:true,  price:289, mrp:349, rating:4.8, time:"20 min", emoji:"🧀", grad:"linear-gradient(135deg,#7a2d10,#e4572e)", tag:"Bestseller", desc:"Char-grilled cottage cheese, smoked yoghurt, mint chutney."},
+  {id:2,  name:"Chicken 65",          cat:"starters", veg:false, price:319, mrp:379, rating:4.7, time:"18 min", emoji:"🍗", grad:"linear-gradient(135deg,#5c1a1a,#c0392b)", tag:"Spicy 🌶️", desc:"Fiery South-Indian fried chicken with curry leaves."},
+  {id:3,  name:"Hara Bhara Kebab",    cat:"starters", veg:true,  price:229, mrp:269, rating:4.6, time:"15 min", emoji:"🥬", grad:"linear-gradient(135deg,#1e4620,#7fb069)", tag:"Healthy", desc:"Spinach, peas and potato patties with beetroot mayo."},
+  {id:4,  name:"Tandoori Chicken (Half)", cat:"starters", veg:false, price:399, mrp:459, rating:4.9, time:"25 min", emoji:"🍖", grad:"linear-gradient(135deg,#6b2408,#f2a93b)", tag:"Chef's pick", desc:"Overnight-marinated, clay-oven roasted, served sizzling."},
+  {id:5,  name:"Butter Chicken",      cat:"mains", veg:false, price:379, mrp:449, rating:4.9, time:"25 min", emoji:"🍛", grad:"linear-gradient(135deg,#8a3b12,#f2a93b)", tag:"Bestseller", desc:"Silky tomato-makhani gravy, charcoal chicken, fresh cream."},
+  {id:6,  name:"Paneer Butter Masala",cat:"mains", veg:true,  price:329, mrp:389, rating:4.8, time:"22 min", emoji:"🫕", grad:"linear-gradient(135deg,#7a2d10,#ffcf7d)", tag:"Must try", desc:"Rich makhani gravy, kasuri methi, soft paneer cubes."},
+  {id:7,  name:"Dal Zaika (Black Dal)",cat:"mains", veg:true, price:269, mrp:319, rating:4.7, time:"20 min", emoji:"🍲", grad:"linear-gradient(135deg,#2b180c,#8a5a2b)", tag:"Slow-cooked", desc:"Black lentils simmered overnight with white butter."},
+  {id:8,  name:"Mutton Rogan Josh",   cat:"mains", veg:false, price:449, mrp:529, rating:4.8, time:"30 min", emoji:"🥘", grad:"linear-gradient(135deg,#4a0e0e,#e4572e)", tag:"", desc:"Kashmiri chilli gravy, fall-off-the-bone mutton pieces."},
+  {id:9,  name:"Veg Kolhapuri",       cat:"mains", veg:true,  price:279, mrp:329, rating:4.5, time:"20 min", emoji:"🌶️", grad:"linear-gradient(135deg,#5c1a1a,#f2a93b)", tag:"Spicy 🌶️", desc:"Mixed vegetables in fiery Kolhapuri masala."},
+  {id:10, name:"Hyderabadi Chicken Biryani", cat:"breads", veg:false, price:349, mrp:419, rating:4.9, time:"30 min", emoji:"🍚", grad:"linear-gradient(135deg,#6b4a08,#f2a93b)", tag:"Bestseller", desc:"Dum-cooked basmati, saffron, mirchi ka salan & raita."},
+  {id:11, name:"Veg Dum Biryani",     cat:"breads", veg:true,  price:279, mrp:329, rating:4.6, time:"28 min", emoji:"🍛", grad:"linear-gradient(135deg,#1e4620,#f2a93b)", tag:"", desc:"Seasonal vegetables layered with fragrant basmati."},
+  {id:12, name:"Butter Naan (2 pc)",  cat:"breads", veg:true,  price:99,  mrp:129, rating:4.8, time:"8 min",  emoji:"🫓", grad:"linear-gradient(135deg,#8a5a2b,#ffcf7d)", tag:"", desc:"Pillow-soft tandoor naan brushed with white butter."},
+  {id:13, name:"Garlic Naan (2 pc)",  cat:"breads", veg:true,  price:129, mrp:159, rating:4.8, time:"8 min",  emoji:"🧄", grad:"linear-gradient(135deg,#5a4632,#d9bfa3)", tag:"", desc:"Topped with garlic, coriander and nigella seeds."},
+  {id:14, name:"Jeera Rice",          cat:"breads", veg:true,  price:179, mrp:209, rating:4.5, time:"12 min", emoji:"🍚", grad:"linear-gradient(135deg,#3a3a1a,#c9b458)", tag:"", desc:"Basmati tossed with ghee-toasted cumin."},
+  {id:15, name:"Gulab Jamun (4 pc)",  cat:"desserts", veg:true, price:149, mrp:179, rating:4.9, time:"5 min", emoji:"🍮", grad:"linear-gradient(135deg,#6b2408,#e4572e)", tag:"Must try", desc:"Warm khoya dumplings in rose-cardamom syrup."},
+  {id:16, name:"Kulfi Falooda",       cat:"desserts", veg:true, price:199, mrp:239, rating:4.7, time:"8 min", emoji:"🍨", grad:"linear-gradient(135deg,#7a2d4d,#ff9eb5)", tag:"", desc:"Malai kulfi, rose syrup, basil seeds and vermicelli."},
+  {id:17, name:"Sweet Lassi",         cat:"desserts", veg:true, price:119, mrp:149, rating:4.6, time:"5 min", emoji:"🥛", grad:"linear-gradient(135deg,#8a7a3b,#fff3e2)", tag:"", desc:"Thick Punjabi lassi with a malai top."},
+  {id:18, name:"Masala Chai",         cat:"desserts", veg:true, price:79,  mrp:99,  rating:4.7, time:"5 min", emoji:"☕", grad:"linear-gradient(135deg,#4a2a12,#b07a45)", tag:"", desc:"Kadak chai brewed with ginger and crushed spices."}
+];
+const REVIEWS = [
+  {text:"“The butter chicken here ruined every other restaurant for me. Creamy, smoky, perfect with garlic naan. We come every Sunday now.”", who:"Priya Sharma", meta:"Regular guest · Bhopal"},
+  {text:"“Booked the rooftop for my parents' anniversary. Staff arranged a cake, the kebabs were sizzling hot, and the kulfi falooda was a showstopper.”", who:"Rohan Verma", meta:"Family dinner · 8 guests"},
+  {text:"“Ordered biryani at 8 PM, delivered by 8:40 still steaming. That dum flavour tastes like Hyderabad itself. Highly recommended!”", who:"Sneha Patel", meta:"Home delivery order"},
+  {text:"“Best paneer tikka in the city — proper char, not rubbery at all. Prices are honest and portions are generous.”", who:"Aman Gupta", meta:"Food blogger · @aman.eats"}
+];
+const inr = n => "₹" + n.toLocaleString("en-IN");
+const $ = s => document.querySelector(s);
+
+/* ---------------- menu render ---------------- */
+let activeCat = "all";
+const cart = new Map(); // id -> qty
+
+function renderMenu(){
+  const q = $("#searchBox").value.trim().toLowerCase();
+  const veg = $("#vegFilter").value;
+  const sort = $("#sortBy").value;
+  let list = MENU.filter(d =>
+    (activeCat === "all" || d.cat === activeCat) &&
+    (veg === "all" || (veg === "veg") === d.veg) &&
+    (d.name.toLowerCase().includes(q) || d.desc.toLowerCase().includes(q))
+  );
+  if (sort === "low") list.sort((a,b)=>a.price-b.price);
+  else if (sort === "high") list.sort((a,b)=>b.price-a.price);
+  else if (sort === "rating") list.sort((a,b)=>b.rating-a.rating);
+  else list.sort((a,b)=>b.rating*b.mrp - a.rating*a.mrp);
+
+  $("#menuGrid").innerHTML = list.length ? list.map(d => `
+    <article class="dish">
+      <div class="dish-art" style="background:${d.grad}">
+        ${d.tag ? `<span class="badge">${d.tag}</span>` : ""}
+        <span class="veg ${d.veg ? "yes" : "no"}" title="${d.veg ? "Vegetarian" : "Non-vegetarian"}"><i></i></span>
+        <span>${d.emoji}</span>
+      </div>
+      <div class="dish-body">
+        <h3>${d.name}</h3>
+        <p>${d.desc}</p>
+        <div class="dish-meta"><span class="stars">★ ${d.rating}</span><span>⏱ ${d.time}</span></div>
+        <div class="dish-foot">
+          <span class="price"><s>${inr(d.mrp)}</s>${inr(d.price)}</span>
+          <button class="add-btn" data-add="${d.id}">Add +</button>
+        </div>
+      </div>
+    </article>`).join("")
+  : `<p class="empty-msg">😕 No dishes match that search. Try “paneer” or clear the filters.</p>`;
+}
+$("#filters").addEventListener("click", e => {
+  const btn = e.target.closest(".chip"); if (!btn) return;
+  document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  activeCat = btn.dataset.cat;
+  renderMenu();
+});
+["searchBox","vegFilter","sortBy"].forEach(id =>
+  document.getElementById(id).addEventListener("input", renderMenu));
+
+/* ---------------- cart ---------------- */
+function cartTotals(){
+  let sub = 0, count = 0;
+  cart.forEach((qty, id) => { const d = MENU.find(m => m.id === id); sub += d.price * qty; count += qty; });
+  const delivery = sub === 0 ? 0 : (sub >= 499 ? 0 : 49);
+  const discount = sub >= 799 ? Math.round(sub * 0.25) : 0;
+  return {sub, count, delivery, discount, total: sub + delivery - discount};
+}
+function renderCart(){
+  const t = cartTotals();
+  $("#cartCount").textContent = t.count;
+  const box = $("#cartItems");
+  if (!cart.size){
+    box.innerHTML = `<div class="cart-empty"><span class="big">🍽️</span>Your plate is empty.<br>Add something tasty from the menu!</div>`;
+  } else {
+    box.innerHTML = [...cart.entries()].map(([id, qty]) => {
+      const d = MENU.find(m => m.id === id);
+      return `<div class="cart-item">
+        <div class="thumb">${d.emoji}</div>
+        <div class="ci-info"><b>${d.name}</b><span>${inr(d.price * qty)}</span></div>
+        <div class="qty">
+          <button data-dec="${id}" aria-label="Remove one">−</button><b>${qty}</b>
+          <button data-inc="${id}" aria-label="Add one">+</button>
+        </div>
+      </div>`;
+    }).join("");
+  }
+  $("#billSub").textContent = inr(t.sub);
+  $("#billDel").textContent = t.sub === 0 ? "—" : (t.delivery === 0 ? "FREE 🎉" : inr(t.delivery));
+  $("#billDisc").textContent = t.discount ? "− " + inr(t.discount) : "₹0";
+  $("#billTotal").textContent = inr(t.total);
+  $("#checkoutBtn").disabled = !cart.size;
+}
+document.addEventListener("click", e => {
+  const add = e.target.closest("[data-add]");
+  const inc = e.target.closest("[data-inc]");
+  const dec = e.target.closest("[data-dec]");
+  if (add){
+    const id = +add.dataset.add;
+    cart.set(id, (cart.get(id) || 0) + 1);
+    renderCart();
+    toast(`✅ ${MENU.find(m=>m.id===id).name} added to your order`);
+  }
+  if (inc){ const id = +inc.dataset.inc; cart.set(id, cart.get(id) + 1); renderCart(); }
+  if (dec){
+    const id = +dec.dataset.dec, q = cart.get(id) - 1;
+    if (q <= 0) cart.delete(id); else cart.set(id, q);
+    renderCart();
+  }
+});
+const drawer = $("#drawer"), overlay = $("#overlay");
+function openCart(){ drawer.classList.add("open"); overlay.classList.add("open"); }
+function closeCart(){ drawer.classList.remove("open"); overlay.classList.remove("open"); }
+$("#cartOpen").addEventListener("click", openCart);
+$("#cartClose").addEventListener("click", closeCart);
+overlay.addEventListener("click", closeCart);
+document.addEventListener("keydown", e => { if (e.key === "Escape"){ closeCart(); closeModal(); } });
+
+$("#checkoutBtn").addEventListener("click", () => {
+  const t = cartTotals();
+  const orderId = "ZK" + Math.floor(100000 + Math.random() * 900000);
+  closeCart();
+  showModal("🛵", "Order placed!",
+    `Order <b>#${orderId}</b> confirmed · ${t.count} item(s) · Total <b>${inr(t.total)}</b>.<br>Your food will reach you in about <b>45 minutes</b>. Pay by UPI or cash on delivery.`);
+  cart.clear(); renderCart();
+});
+
+/* ---------------- toast & modal ---------------- */
+let toastTimer;
+function toast(msg){
+  const el = $("#toast");
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+}
+function showModal(icon, title, html){
+  $("#modalIcon").textContent = icon;
+  $("#modalTitle").textContent = title;
+  $("#modalText").innerHTML = html;
+  $("#modal").classList.add("open");
+}
+function closeModal(){ $("#modal").classList.remove("open"); }
+$("#modalOk").addEventListener("click", closeModal);
+$("#modal").addEventListener("click", e => { if (e.target.id === "modal") closeModal(); });
+
+/* ---------------- reservation ---------------- */
+const dateInput = $("#rDate");
+dateInput.min = new Date().toISOString().split("T")[0];
+$("#reserveForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("#rName").value.trim();
+  const phone = $("#rPhone").value.replace(/\D/g, "");
+  if (phone.length < 10){ toast("⚠️ Please enter a valid 10-digit phone number"); $("#rPhone").focus(); return; }
+  const dateNice = new Date(dateInput.value + "T00:00:00")
+    .toLocaleDateString("en-IN", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+  showModal("📅", "Table reserved!",
+    `Thanks, <b>${name}</b>! Table for <b>${$("#rGuests").value}</b> guest(s) (${$("#rSeat").value}) is booked for <b>${dateNice}</b> at <b>${$("#rTime").value}</b>.<br>We'll SMS a confirmation to <b>+91 ${phone.slice(-10)}</b> shortly.`);
+  e.target.reset();
+});
+
+/* ---------------- reviews slider ---------------- */
+let qi = 0, qTimer;
+function showQuote(i){
+  qi = (i + REVIEWS.length) % REVIEWS.length;
+  $("#quoteText").textContent = REVIEWS[qi].text;
+  $("#quoteWho").innerHTML = REVIEWS[qi].who + `<span>${REVIEWS[qi].meta}</span>`;
+  $("#quoteDots").innerHTML = REVIEWS.map((_, k) =>
+    `<button class="dot ${k === qi ? "active" : ""}" data-dot="${k}" aria-label="Review ${k+1}"></button>`).join(" ");
+}
+function autoQuote(){ clearInterval(qTimer); qTimer = setInterval(() => showQuote(qi + 1), 5000); }
+$("#prevQuote").addEventListener("click", () => { showQuote(qi - 1); autoQuote(); });
+$("#nextQuote").addEventListener("click", () => { showQuote(qi + 1); autoQuote(); });
+$("#quoteDots").addEventListener("click", e => {
+  const d = e.target.closest("[data-dot]"); if (!d) return;
+  showQuote(+d.dataset.dot); autoQuote();
+});
+showQuote(0); autoQuote();
+
+/* ---------------- offer countdown (ends tonight 11 PM) ---------------- */
+function tickCountdown(){
+  const now = new Date();
+  const end = new Date(now); end.setHours(23, 0, 0, 0);
+  if (end <= now) end.setDate(end.getDate() + 1);
+  let s = Math.floor((end - now) / 1000);
+  const h = Math.floor(s / 3600); s %= 3600;
+  const m = Math.floor(s / 60); s %= 60;
+  $("#cdH").textContent = String(h).padStart(2, "0");
+  $("#cdM").textContent = String(m).padStart(2, "0");
+  $("#cdS").textContent = String(s).padStart(2, "0");
+}
+tickCountdown(); setInterval(tickCountdown, 1000);
+
+/* ---------------- counters, reveal, misc ---------------- */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+}, {threshold: .12});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+document.querySelectorAll("[data-count]").forEach(el => {
+  const target = +el.dataset.count; let n = 0;
+  const step = () => { n += Math.ceil(target / 40); if (n >= target) n = target;
+    el.textContent = n + (target >= 45 ? "+" : ""); if (n < target) requestAnimationFrame(step); };
+  step();
+});
+$("#burger").addEventListener("click", () => $("#navLinks").classList.toggle("open"));
+document.querySelectorAll("#navLinks a").forEach(a =>
+  a.addEventListener("click", () => $("#navLinks").classList.remove("open")));
+window.addEventListener("scroll", () =>
+  $("#toTop").classList.toggle("show", window.scrollY > 600), {passive:true});
+$("#toTop").addEventListener("click", () => window.scrollTo({top:0, behavior:"smooth"}));
+$("#year").textContent = new Date().getFullYear();
+
+renderMenu();
+renderCart();
+</script>
+</body>
+</html>
